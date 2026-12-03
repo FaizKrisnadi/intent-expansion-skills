@@ -13,6 +13,7 @@ SKILLS_DIR = ROOT / "skills"
 DIST_DIR = ROOT / "dist"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HTML_SRC_RE = re.compile(r"""(?:src|srcset)=["']([^"']+)["']""")
 
 MAX_DESCRIPTION_CHARS = 200
 MAX_SKILL_LINES = 500
@@ -127,13 +128,14 @@ def validate_markdown_links(errors: list[str]) -> None:
         if not md_path.exists():
             continue
         text = md_path.read_text(encoding="utf-8")
-        for match in MD_LINK_RE.finditer(text):
-            target = match.group(1).strip()
-            if not target or target.startswith(("http://", "https://", "mailto:", "#")):
-                continue
-            target_path = (md_path.parent / target.split("#", 1)[0]).resolve()
-            if not target_path.exists():
-                errors.append(f"{md_path.relative_to(ROOT)}: broken local link '{target}'.")
+        for pattern in (MD_LINK_RE, HTML_SRC_RE):
+            for match in pattern.finditer(text):
+                target = match.group(1).strip().split()[0]
+                if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                target_path = (md_path.parent / target.split("#", 1)[0]).resolve()
+                if not target_path.exists():
+                    errors.append(f"{md_path.relative_to(ROOT)}: broken local link '{target}'.")
 
 
 def main() -> int:

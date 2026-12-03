@@ -1,28 +1,32 @@
 # Intent Expansion
 
-**Help downstream agents understand what users actually mean—without inventing goals, rewriting prompts, or expanding permission.**
+**Humans reach for a few blunt verbs (*"fix"*, *"improve"*, *"clean up"*, *"check"*). Help downstream agents understand the full intent—bridging vocabulary gaps without rewriting prompts or expanding permission.**
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec-1f2937)](https://agentskills.io/specification)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-2563eb)](LICENSE)
 [![Validate Skill](https://github.com/FaizKrisnadi/intent-expansion-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/FaizKrisnadi/intent-expansion-skills/actions/workflows/validate.yml)
 
-![Everyday words flow through an agent into intent context that captures likely meaning and possible readings.](assets/intent-context-cover.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intent-cover-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/intent-cover-light.jpg">
+  <img alt="Intent Expansion turns blunt everyday human verbs into grounded intent context for downstream AI agents." src="assets/intent-cover-light.jpg">
+</picture>
 
-People rarely speak in clean specifications. They use shorthand, metaphors, fragments, and everyday words (*"less flat"*, *"hit harder"*, *"stop losing decisions in Slack"*). Naive agents either take those words literally or silently guess one interpretation and run with it.
+Human language is a narrow bottleneck. We compress rich goals into a handful of overloaded verbs (*"fix"*, *"improve"*, *"clean up"*, *"sort out"*) or rough metaphors (*"hit harder"*, *"less flat"*) because we often don't know the exact specialist terms. Naive agents either take blunt verbs literally, quiz users on jargon, or silently guess one interpretation and run with it.
 
-**Intent Expansion** is a portable [Agent Skill](https://agentskills.io/specification) that translates rough wording into concise, declarative **intent context** for another agent: the best-supported reading, materially plausible alternatives, supporting cues, stated limits, and what remains unresolved.
+**Intent Expansion** is a portable [Agent Skill](https://agentskills.io/specification) that expands narrow human phrasing into concise, declarative **intent context** for a downstream agent: the best-supported goal, missing domain concepts in plain language, materially plausible alternatives, stated limits, and what remains unresolved.
 
 ---
 
 ## See it in 10 seconds
 
-> **User:** *"Tell the next agent I want this to hit harder, but not sound salesy."*
+> **User:** *"Check if slow replies hurt renewals — not sure what to call it. Tell the next agent what I mean, don't touch our help desk."*
 
 | What a naive agent does | What Intent Expansion hands off |
 | :--- | :--- |
-| Silently picks one guess (*"Rewrite this with punchy marketing hooks"*) or rewrites the paragraph itself—collapsing ambiguity and violating the user's tone limit. | - **Likely intent:** Increase impact while avoiding promotional language.<br>- **Other plausible readings:** "Hit harder" could mean a sharper opening, tighter phrasing, or a firmer claim.<br>- **Cues:** "hit harder" (impact); "not sound salesy" (anti-promotional limit).<br>- **Stated limits:** Avoid salesy or promotional tone.<br>- **Unresolved:** Which lever of impact (opening, conciseness, or stronger claim) the user prefers. |
+| Either asks *"Which statistical method do you want?"* (making jargon a test) or silently guesses one scope, claims causation, or proposes changes without checking limits. | - **Likely intent:** Test whether slower support response times correlate with lower renewals.<br>- **Missing terms:** Cohort comparison (grouping accounts by response-time band and comparing renewal rates); drop-off analysis.<br>- **Other plausible readings:** Descriptive data check vs. broader support-workflow diagnosis.<br>- **Cues:** *"slow replies hurt renewals"*, *"not sure what to call it"*.<br>- **Stated limits:** Do not touch or modify the live help desk.<br>- **Unresolved:** Time window, confounders (account size/issue type), and whether to start with a local descriptive check. |
 
-No paste-ready prompt. No unasked edits. No false certainty.
+No paste-ready prompt. No jargon gatekeeping. No false certainty or silent action.
 
 ---
 
@@ -58,6 +62,7 @@ Use only the mode the request actually needs:
 
 ### Why a context handoff instead of prompt rewriting?
 
+- **Bridges limited verbs & missing vocabulary:** Turns blunt words like *"fix"* or *"check"* into plain-language domain concepts without turning jargon into a quiz.
 - **Preserves ambiguity:** Keeps materially different readings visible to the downstream agent instead of silently picking one.
 - **Separates words from inference:** Quotes the user's cues and explicit limits rather than blending guesses into a rewritten command.
 - **Blocks permission creep:** An inferred intention is never authorization to send, publish, buy, delete, or change live state.
@@ -77,13 +82,13 @@ Intent Expansion is not a universal brainstorming engine and never overrides spe
 
 ## Review cases & validation
 
-[`examples/intent-cases.md`](examples/intent-cases.md) includes **30 manual review and regression cases** covering:
+[`examples/intent-cases.md`](examples/intent-cases.md) includes **31 manual review and regression cases** covering:
 
-- **Section A (1–6):** Intent context handoffs, preserving ambiguity, rejecting thin guesses, authorization limits, and user corrections.
-- **Section B (7–14):** Direct request interpretation, safe defaults, metaphors, and unresolved references.
-- **Section C (15–20):** Plain-language solution exploration, trade-offs, and not over-expanding clear methods.
-- **Section D (21–26):** Speech-recognition errors, code-switching, prompt injection, stale preferences, environment mismatches, and privacy.
-- **Section E (27–30):** Authorized local first steps, verifying current facts from primary sources, honest tie-breaking, and privacy rules.
+- **Section A (1–7):** Intent context handoffs—expanding blunt verbs and missing domain terms, preserving ambiguity, rejecting thin guesses, authorization limits, and user corrections.
+- **Section B (8–15):** Direct request interpretation, safe defaults, metaphors, and unresolved references.
+- **Section C (16–21):** Plain-language solution exploration, trade-offs, and not over-expanding clear methods.
+- **Section D (22–27):** Speech-recognition errors, code-switching, prompt injection, stale preferences, environment mismatches, and privacy.
+- **Section E (28–31):** Authorized local first steps, verifying current facts from primary sources, honest tie-breaking, and privacy rules.
 
 To validate structure, metadata, and package parity locally:
 

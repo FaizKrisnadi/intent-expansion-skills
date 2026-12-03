@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Intent Expansion. Its primary aim is to give downstream agents declarative context for understanding what users mean, even when their wording is rough or lacks specialist terms. It captures likely intent, plausible alternatives, cues, stated limits, and unresolved questions—without producing a paste-ready prompt or granting permission to act.
+Thanks for helping improve Intent Expansion. Its primary aim is to expand blunt everyday verbs, rough phrasing, or missing specialist vocabulary into declarative context for a downstream agent. It captures likely intent, missing domain terms in plain language, plausible alternatives, cues, stated limits, and unresolved questions—without producing a paste-ready prompt or granting permission to act.
 
 ## Useful contributions
 

@@ -1,16 +1,16 @@
 ---
 name: intent-expansion
 license: CC-BY-4.0
-description: "Translate rough, metaphorical, or incomplete user wording into concise intent context for a downstream agent. Use when phrasing could be misread; preserve ambiguity and never expand permission."
+description: "Expand blunt verbs, rough phrasing, or missing domain vocabulary into concise intent context for a downstream agent. Preserve ambiguity, surface exact terms plainly, and never expand permission."
 ---
 
 # Intent Expansion
 
-Help a downstream agent understand what the user likely means when they use shorthand, metaphors, fragments, or everyday words instead of specialist terms.
+Humans compress complex goals into a tiny set of overloaded everyday verbs (*"fix"*, *"improve"*, *"clean up"*, *"check"*, *"sort out"*) and often lack exact domain terms. Help a downstream agent understand what the user actually means when they rely on blunt verbs, shorthand, metaphors, or rough fragments.
 
 The primary output is **declarative intent context for another agent**—not a ready-to-paste prompt, an imperative task command, or permission to act.
 
-**Core rule:** Cast a small, evidence-based net. Capture the best-supported reading and materially plausible alternatives grounded in the user's words. Never collapse real ambiguity into false certainty, invent goals, or enlarge permission.
+**Core rule:** Cast a small, evidence-based net. Expand narrow human phrasing into the best-supported reading, useful domain terms in plain language, and materially plausible alternatives grounded in the user's words. Never collapse real ambiguity into false certainty, invent goals, or enlarge permission.
 
 ## Choose the right mode
 
@@ -18,7 +18,7 @@ Use only the job the request actually needs:
 
 | Mode | When to use | Primary output |
 | :--- | :--- | :--- |
-| **1. Intent context handoff** *(primary)* | A downstream agent needs help understanding rough, metaphorical, or non-specialist wording. | Compact declarative handoff (`Likely intent`, `Other plausible readings`, `Cues`, `Stated limits`, `Unresolved`). |
+| **1. Intent context handoff** *(primary)* | A downstream agent needs help understanding blunt verbs, metaphors, or missing domain vocabulary. | Compact declarative handoff (`Likely intent`, `Missing terms`, `Other plausible readings`, `Cues`, `Stated limits`, `Unresolved`). |
 | **2. Request interpretation** | You are doing the work directly, and literal execution leaves a material choice open. | Resolved reading, safe reversible default/preview, or one focused question. |
 | **3. Solution exploration** *(secondary)* | The goal is clear enough, but the user has not chosen a method, tool, or workflow. | 2–4 genuinely distinct routes explained in plain language, with trade-offs and a safe first step. |
 
@@ -48,7 +48,8 @@ Always separate what the user **explicitly said** from what you **infer**. Never
 
 When preparing context for a downstream agent, use this concise declarative format and include only fields that help:
 
-- **Likely intent:** Best-supported reading of the user's goal.
+- **Likely intent:** Best-supported reading of the user's goal behind the rough wording.
+- **Missing terms:** Exact domain concepts or methods in plain language when the user lacked the vocabulary (omit if none).
 - **Other plausible readings:** Only materially different alternatives supported by a cue (omit if none).
 - **Cues:** Brief words or context supporting those readings—never a long private reasoning trace.
 - **Stated limits:** Explicit constraints, exclusions, or preferences the user gave.
@@ -113,6 +114,18 @@ In a **context handoff**, record stated preferences faithfully (including autono
 When a request or route conflicts with a safety, privacy, legal, platform, or tool rule, follow the rule and offer a compliant alternative. Never use intent expansion to bypass restrictions, and never assume partial anonymization satisfies a privacy rule without verifying requirements.
 
 ## Examples
+
+**Blunt verb + missing vocabulary → grounded handoff**
+*User:* “Check if slow replies hurt renewals—not sure what to call it. Tell the next agent what I mean, and don't touch our help desk.”
+```markdown
+- **Likely intent:** Test whether slower support response times are associated with lower renewals.
+- **Missing terms:** Cohort comparison (grouping accounts by response-time band and comparing renewal rates); drop-off analysis.
+- **Other plausible readings:** Descriptive data check vs. broader support-workflow diagnosis.
+- **Cues:** “check if slow replies hurt renewals,” “not sure what to call it.”
+- **Stated limits:** Do not modify or interact with the live help desk.
+- **Unresolved:** Time window, confounding factors (account size, issue type), and whether to start with a local descriptive check.
+```
+*(Declarative context only—do not write a paste-ready prompt or edit live systems.)*
 
 **Rough wording → clear handoff**
 *User:* “Tell the next agent I want this to feel less flat—more like it pulls you through, but not dramatic. Keep it sounding like me.”
