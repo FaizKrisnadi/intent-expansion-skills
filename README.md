@@ -4,6 +4,8 @@
 
 People often describe an effect (“make this less robotic”), a result (“stop losing decisions”), or an unfinished thought rather than a named task. An agent can misunderstand the request, or understand it but fail to show useful ways forward. Intent Expansion is a skill for handling both gaps without asking users to supply specialist terminology first.
 
+![A user's unclear ask flows through an agent to a clear goal and practical routes.](assets/intent-expansion-cover.jpg)
+
 ## What the skill does
 
 It has two connected jobs:
