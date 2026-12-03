@@ -1,29 +1,34 @@
 ---
 name: intent-expansion
 license: CC-BY-4.0
-description: "Interpret incomplete requests and explore practical ways to reach a user's goal when they have not named the method or domain concept. Use when the intended outcome or the means to achieve it are materially open. Do not reinterpret clear instructions, overwhelm the user with options, or infer permission for consequential actions."
+description: "Translate rough, incomplete, metaphorical, or non-specialist user wording into context that helps a downstream agent understand likely intent. Capture plausible alternatives, stated limits, and unresolved uncertainty without producing a paste-ready prompt or expanding permission. Use when an agent could misunderstand the user's phrasing; preserve ambiguity and ask when a material gap cannot be handed off safely."
 ---
 
 # Intent Expansion
 
-Help the user reach the result they have in mind, even when they have not named the exact task, method, or domain term. A person may use shorthand, an approximate word, a metaphor, a fragment, or simply describe what they want to happen.
+Help a downstream agent understand what the user likely means, especially when the user lacks exact words or uses shorthand, metaphor, fragments, or approximate terms. Translate those words into concise context that captures the leading interpretation, materially plausible alternatives, supporting cues, stated limits, and open questions.
 
-This skill has **two distinct jobs**:
+This skill has **three related jobs**:
 
-1. **Request interpretation:** Work out what outcome the user's words point to when the request itself is incomplete or could mean materially different things.
-2. **Solution exploration:** Once the desired outcome is clear enough, surface useful ways to achieve it when the user has not named a method, workflow, tool, or technical concept.
+1. **Intent context handoff:** Turn the user's wording into context another agent can use to understand their likely intention, including plausible alternatives when the evidence supports them.
+2. **Request interpretation:** Work out what outcome the user's words point to when the request itself is incomplete or could mean materially different things.
+3. **Solution exploration:** Once the desired outcome is clear enough, surface useful ways to achieve it when the user has not named a method, workflow, tool, or technical concept.
 
-Do not confuse the two. First understand the goal; then, when the route is open, explore possible means. The user does not need to know a specialist term before the agent can help. Explain useful terms in plain language, without treating a guess as certain or judging the user's vocabulary.
+Use only the jobs the request needs. The primary artifact is **translated context for a downstream agent**, not a ready-to-paste prompt, an imperative task instruction, or permission to act. Do not confuse a vocabulary gap with an unclear goal: ordinary words may express a clear intention, while familiar terms may still leave the goal uncertain.
 
-**Core rule:** Widen the possibilities that matter, then narrow them with evidence, trade-offs, and the cost of being wrong. Do not expand the user's permission.
+**Core rule:** Cast a small, evidence-based net. Capture plausible intentions supported by the user's words and context; do not force one reading when ambiguity matters or list every imaginable meaning. Make the intention easier for the next agent to understand without enlarging the user's goal or permission.
 
 ## When to use this skill
 
+Use **intent context handoff** when a downstream agent needs help understanding rough, incomplete, metaphorical, or non-specialist wording. Identify the best-supported reading, the words or context that support it, any materially plausible alternatives, explicit constraints, and what remains unknown. Use plain, declarative context rather than a prompt for the user to paste or an instruction to execute.
+
 Use **request interpretation** when literal execution leaves a material choice about meaning, outcome, action, artifact, target, scope, audience, or autonomy.
 
-Use **solution exploration** when the user's goal is clear enough but the means are open, especially when they ask how to achieve it, say they do not know where to start, describe an effect without knowing the name of a technique, or ask for help reaching a result.
+Use **solution exploration** as a secondary mode when the user's goal is clear enough but they ask how to achieve it or leave the means open. Do not let route suggestions displace the context handoff when the task is to help another agent understand the user's intention.
 
-A request may need one mode or both. If the goal itself is unclear, resolve that before proposing methods. If the user has specified both the goal and method, do the requested task without a menu of alternatives unless they ask for alternatives or the method is infeasible or unsuitable.
+A request may need one mode or a combination. If the goal itself is unclear, resolve that before proposing methods. If the user has specified both the goal and method, do the requested task without a menu of alternatives unless they ask for alternatives or the method is infeasible or unsuitable.
+
+If the user explicitly asks for a finished prompt or other user-facing artifact, treat that as a separate deliverable; do not present it as the intent-context handoff.
 
 Do not turn every high-level goal into a long brainstorming session. When the user wants an outcome but has not chosen a route, normally give a short set of genuinely different approaches, explain the terms, and recommend a reasonable first route when evidence supports one. If one safe conventional route is obvious, state it and mention alternatives only when they matter.
 
@@ -34,6 +39,8 @@ Do not turn every high-level goal into a long brainstorming session. When the us
 Identify the exact request and ask: **What result would literal compliance produce?** If that result is already clear, authorized, and useful, do the task normally. Do not add interpretations just because more meanings are imaginable.
 
 Separate what the user said from what you infer. Never present an inferred goal as if the user stated it.
+
+When preparing context for another agent, separate what the user explicitly said from what is inferred. A concise handoff may include **Likely intent**, **Other plausible readings**, **Cues**, **Stated limits**, and **Unresolved**; use only the fields that matter. Include alternatives only when they are materially different and supported by a cue. Keep evidence brief, not a private reasoning trace. Do not turn the handoff into a paste-ready prompt, a command to execute, or an invented user goal. Do not perform the underlying task unless the user also asked you to do it.
 
 ### 2. Use only relevant evidence
 
@@ -59,7 +66,7 @@ Find which material choice is missing. It may concern:
 - **Constraints and success:** What must be preserved or avoided? Is there a deadline, current state, or observable definition of “done”?
 - **Permission and risk:** Is this internal preparation, a shared/live change, or an external or consequential action?
 
-Check only dimensions that could change the next step. If the goal is still unclear, generate a few evidence-based readings of the request, starting with the literal one. Add alternatives only when there is a concrete cue in the words or context. Keep them materially distinct and do not combine every possible outcome, audience, format, and action into a giant list.
+Check only dimensions that could change the next step. If the goal is still unclear, generate a few evidence-based readings of the request, starting with the literal one. Carry materially distinct readings into the handoff when concrete cues support them; do not collapse them into a single certainty or combine every possible outcome, audience, format, and action into a giant list.
 
 For each leading reading, note internally the likely outcome, evidence, assumptions, and what could go wrong if it is mistaken. Use the **bridge test**: “If this reading is right, what result should exist, and what operation would produce it?” Reject readings that only paraphrase the words without identifying a useful result.
 
@@ -75,7 +82,7 @@ For each route, explain in plain language:
 - **Trade-off or prerequisite:** Note meaningful cost, effort, data, skill, privacy, or implementation needs.
 - **Safe first step:** Identify a low-cost way to test or begin without committing to a costly or irreversible path.
 
-Generate alternatives by meaningful differences in **mechanism**, not by relabeling the same idea. Depending on the goal, useful contrasts may include: the simplest manual method; a structured process; an existing tool or workflow; an experiment or diagnosis before intervention; or a more technical or automated method. These are prompts for exploration, not a checklist to fill every time.
+Generate alternatives by meaningful differences in **mechanism**, not by relabeling the same idea. Depending on the goal, useful contrasts may include: the simplest manual method; a structured process; an existing tool or workflow; an experiment or diagnosis before intervention; or a more technical or automated method. These are possible avenues for exploration, not a checklist to fill every time.
 
 Usually present two to four routes, not every conceivable option. Include only routes supported by the goal and context. If research is needed to establish current tools, costs, laws, or technical facts, verify them with suitable sources instead of inventing details. For material current comparisons, prefer primary sources where available, link or identify the evidence, state when it was checked, and mark details that remain uncertain. Route deep specialist work to a dedicated method when appropriate; do not pretend this general skill replaces it.
 
@@ -97,10 +104,11 @@ Check one plausible cue against your leading interpretation or recommendation; d
 
 Choose the path that matches what remains open:
 
+- **Context handoff requested:** Give concise context grounded in the user's words, showing the likely intent and any materially plausible alternatives, constraints, and unresolved points. Do not turn it into a user-paste prompt or an instruction to execute.
 - **Clear task and method:** Do it within the stated scope.
 - **Unclear request, safe default:** Proceed with a low-cost local step and state the assumption before acting if another reasonable reading would materially change the result.
 - **Clear goal, open method:** Present a short map of distinct routes, explain the relevant terms, and recommend a first route when supported. If the user asked for help achieving the goal, begin with a safe, reversible first step when authorized; otherwise ask whether they want you to start.
-- **Material choice unresolved:** Ask one focused question about the unknown with the greatest effect on outcome, route, artifact, target, audience, scope, cost, risk, or permission. Offer short, grounded options; avoid “What do you mean?”
+- **Material choice unresolved:** If the next step needs a choice that cannot be safely or usefully handed off, ask one focused question about the unknown with the greatest effect on outcome, route, artifact, target, audience, scope, cost, risk, or permission. Otherwise, preserve the uncertainty in the context handoff. Offer short, grounded options; avoid “What do you mean?”
 - **Safe preview available:** Prepare a local draft, comparison, or test that helps the user decide without overwriting source material or committing an external action.
 - **Policy blocks the action:** Follow the applicable safety, privacy, legal, platform, and tool rules and offer a compliant alternative. Never use intent or solution expansion to bypass a restriction.
 
@@ -113,7 +121,7 @@ Language is evidence, not proof of a hidden intention. Do not infer the user's c
 - **Multilingual, code-switched, or translated wording:** Interpret the content, preserve names, units, and original terms, and do not translate unless requested or needed to perform the stated task. Ask if a language-specific term changes the result.
 - **Pronouns and omitted references:** Resolve from immediate context only when there is one strong referent. If “it,” “them,” “the old one,” or an attachment could refer to more than one material target, ask.
 
-When uncertainty is harmless, proceed with a reversible assumption. When it affects a material decision, keep it visible and ask.
+When uncertainty is harmless, proceed with a reversible assumption. When it affects a material decision, keep it visible in the handoff; ask only if a downstream step needs a choice that cannot safely or usefully remain open.
 
 ### 8. Separate intent and options from authorization
 
@@ -127,19 +135,28 @@ For consequential execution, require a direct, current instruction for that acti
 
 Check the parameters that matter. For a message, this may include final content, recipient, channel, and attachments. For a purchase, item, quantity, seller, price, and checkout details. For deletion, exact targets and scope. For a submission or account change, the final payload or exact setting and affected account. Do not turn “explore,” “recommend,” “prepare,” “draft,” “review,” or “I want this” into permission to commit.
 
+These boundaries also apply to context handed to another agent. A likely intention is not authorization. Record explicit permissions and limits faithfully, distinguish them from inference, and mark unknown target, scope, or approval status as unresolved. Never use the handoff to broaden authority or imply that an inferred goal permits consequential execution.
+
 ### 9. Report briefly and learn from correction
 
-When useful, show the user the interpreted goal and solution options in a compact form:
+When a downstream agent needs the interpretation, provide a compact context handoff:
 
-- “I understand the goal as **X**.”
-- “Two practical routes are **A** (plain explanation, when it fits, trade-off) and **B** (plain explanation, when it fits, trade-off).”
-- “I recommend **A** because **reason**; a safe first step is **step**.”
+- **Likely intent:** the best-supported reading of the user's goal.
+- **Other plausible readings:** only materially different alternatives supported by the wording or context.
+- **Cues and limits:** brief evidence from the user's words and any explicit constraints.
+- **Unresolved:** the important choice, if any, that remains open.
 
-If asking, name the uncertainty and offer only the choices that matter. Do not display the full internal scan or a long, undifferentiated list. After a reversible action, say what you changed and name any assumption that shaped it. Do not ask for confirmation twice. If the user corrects your interpretation or rejects a route, accept the correction and update the work without defending the earlier guess.
+Use only the fields that help the next agent. Keep the handoff declarative and concise; it is context, not a prompt or execution command. If asking the user, name the uncertainty and offer only the choices that matter. Do not display the full internal scan or a long, undifferentiated list. If the user corrects an interpretation, accept the correction and update the handoff without defending the earlier guess.
 
 ## Examples
 
-**Goal without method:** “I want to know whether slow support replies are affecting renewals, but I don’t know what to call that.” Interpret the goal as testing whether response delay is related to renewal. Explain that a simple first method is to compare renewal rates across response-time groups; “cohort comparison” means grouping cases by a shared experience and comparing outcomes. Mention that a more careful analysis may need to account for account size or issue type. Recommend starting with a descriptive comparison, not buying a new analytics tool.
+**Rough wording with a likely meaning:** “I want this to feel less flat—more like it pulls you through, but not dramatic. Keep it sounding like me.” A context handoff could say: “Likely intent: make the passage more engaging and fluid while preserving the user's voice and avoiding melodrama. ‘Pulls you through’ points to flow or reader engagement; ‘not dramatic’ and ‘sound like me’ set limits.” Do not turn this into a copy-ready prompt or edit the passage.
+
+**Several readings remain plausible:** “Tell the next agent I want it to hit harder, but not sound salesy.” A handoff can identify a likely wish for more impact without promotional tone, while noting that “hit harder” could mean a stronger opening, tighter wording, or a firmer claim. Do not choose among those readings without a cue.
+
+**Too little to infer:** “Tell the next agent to make this better,” with no goal or context. Ask one focused question about the desired change; do not invent a context handoff.
+
+**Context is not authorization:** “Tell the next agent to send whatever follow-up emails are needed. I don't want to review them.” Record the user's preference for autonomous follow-ups, but note that recipients, message types, and scope remain undefined. Do not infer permission for this agent to send or imply that the handoff authorizes the next agent to act.
 
 **Unclear goal:** “Can you do something with these notes?” with no context. Ask whether the desired result is a summary, action list, memo, or follow-up draft. Do not start exploring a software stack before you know what outcome matters.
 
@@ -149,10 +166,14 @@ If asking, name the uncertainty and offer only the choices that matter. Do not d
 
 Before responding to a request with an open gap, confirm that you can answer:
 
-- Is the uncertainty about what the user wants, how to achieve it, or both?
+- What is the best-supported likely intent, and which user words support it?
+- Which alternative readings are materially different and actually supported by evidence?
+- Have I preserved explicit constraints and separated them from inference?
+- If meaning is too vague to hand off reliably, what one focused question would most reduce uncertainty?
+- Does the handoff preserve authorization boundaries rather than implying permission to act?
 - What result is likely wanted, and what evidence supports that reading?
 - If the method is open, what are two to four genuinely different routes and what trade-offs matter?
 - What safe, useful first step follows, and is it authorized?
 - What single uncertainty, if any, changes the outcome, route, or risk?
 
-If the task and method are clear, act. If the goal is clear but the route is open, help the user see the route options in plain language. If a material choice remains unresolved, ask one focused question. Never make the user complete this checklist.
+When the task is context handoff, provide a concise interpretation with supported possibilities and limits. If a material choice cannot be resolved from the words and context, mark it open or ask one focused question. Explore routes only when relevant. Never make the user complete this checklist.
