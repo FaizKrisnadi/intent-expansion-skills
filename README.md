@@ -4,7 +4,7 @@
 
 People often describe what they want with shorthand, metaphors, fragments, or everyday words rather than specialist terms. Intent Expansion turns those descriptions into concise context for another agent: the likely intention, plausible alternatives, the words that support them, stated limits, and what remains uncertain. Its main output is a context handoff, not a ready-to-paste prompt or an instruction to act.
 
-![Everyday words flow through an agent into intent context that captures likely meaning and possible readings.](assets/intent-expansion-cover.jpg)
+![Everyday words flow through an agent into intent context that captures likely meaning and possible readings.](assets/intent-context-cover.jpg)
 
 ## What the skill does
 
