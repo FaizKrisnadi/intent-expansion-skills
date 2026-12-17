@@ -5,13 +5,41 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests
       - name: Validate skill metadata, links, and .skill package
         run: python3 scripts/validate.py
+      - name: Verify deterministic packaging matches dist/
+        run: |
+          python3 - <<'EOF'
+          import filecmp
+          import tempfile
+          from pathlib import Path
+          from scripts.package import DIST_DIR, SKILLS_DIR, package_skill
+
+          skill_dirs = sorted(
+              p for p in SKILLS_DIR.iterdir() if p.is_dir() and (p / "SKILL.md").exists()
+          )
+          assert skill_dirs, "No skill directories found under skills/."
+          with tempfile.TemporaryDirectory() as tmp:
+              tmp_dist = Path(tmp)
+              for skill_dir in skill_dirs:
+                  built = package_skill(skill_dir, dist_dir=tmp_dist, skills_dir=SKILLS_DIR)
+                  tracked = DIST_DIR / built.name
+                  assert tracked.exists(), f"Missing tracked archive: {tracked}"
+                  assert filecmp.cmp(built, tracked, shallow=False), (
+                      f"{tracked.relative_to(DIST_DIR.parent)} does not match deterministic "
+                      "output of scripts/package.py"
+                  )
+          EOF

@@ -119,4 +119,4 @@ These projects cover neighboring parts of the problem (listed as a guide to rela
 
 ## License
 
-Unless otherwise marked, original material in this repository is licensed under [CC BY 4.0](LICENSE). You may share and adapt it, including commercially, with appropriate credit, a link to the license, and notice of changes. A simple attribution is *"Intent Expansion,"* linked to this repository, with the license link and a note of any changes. Third-party repositories linked above remain under their own licenses.
+Unless otherwise marked, original skill, examples, and documentation material in this repository are licensed under [CC BY 4.0](LICENSE). Utility scripts and tests under [`scripts/`](scripts) and [`tests/`](tests) are licensed under the MIT License (`SPDX-License-Identifier: MIT`). You may share and adapt the CC BY 4.0 material, including commercially, with appropriate credit, a link to the license, and notice of changes. A simple attribution is *"Intent Expansion,"* linked to this repository, with the license link and a note of any changes. Third-party repositories linked above remain under their own licenses.
